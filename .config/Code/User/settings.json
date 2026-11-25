@@ -1,4 +1,10 @@
 {
+  "editor.lineNumbers": "relative",
+  "extensions.experimental.affinity": {
+    "vscodevim.vim": 1
+  },
+  "vim.useSystemClipboard": true,
+  "vim.highlightedyank.enable": true,
   "vim.leader": "<space>",
   "vim.normalModeKeyBindingsNonRecursive": [
     {
