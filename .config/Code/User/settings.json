@@ -2,15 +2,15 @@
   "vim.leader": "<space>",
   "vim.normalModeKeyBindingsNonRecursive": [
     {
-      "before": ["<leader>", "d"],
+      "before": ["g", "d"],
       "commands": ["editor.action.revealDefinition"]
     },
     {
-      "before": ["<leader>", "r"],
+      "before": ["g", "r"],
       "commands": ["editor.action.goToReferences"]
     },
     {
-      "before": ["<leader>", "i"],
+      "before": ["g", "i"],
       "commands": ["editor.action.goToImplementation"]
     }
   ]
