@@ -11,8 +11,10 @@
     "markdown": "rendered"
   },
   "tabs": {
-    "mode": "auto",
-    "scope": "cwd"
+    "mode": "on",
+    "scope": "cwd",
+    "layout": "vertical",
+    "indicators": "numbers"
   },
   "diffs": {
     "source": "working",

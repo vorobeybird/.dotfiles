@@ -12,10 +12,11 @@
     "ignore": ["dist/**", "build/**", "coverage/**", ".next/**", "target/**"]
   },
 
-  // Only show and allow models from OpenCode Go ("opencode-go")
+  // Only show and allow models from OpenCode Go ("opencode-go") and Anthropic ("anthropic")
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
-    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
+    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" },
+    { "action": "provider.use", "resource": "anthropic", "effect": "allow" }
   ],
 
   // Permissions (evaluated in order; last matching rule wins)
@@ -55,6 +56,17 @@
     { "action": "shell", "resource": "scp -P {env:OPENCODE_REMOTE_PORT} {env:OPENCODE_REMOTE_HOST}:* *", "effect": "allow" },
     { "action": "shell", "resource": "scp * remote-work:*", "effect": "allow" },
     { "action": "shell", "resource": "scp remote-work:* *", "effect": "allow" },
+
+    // Allow Go toolchain commands everywhere
+    { "action": "shell", "resource": "go *", "effect": "allow" },
+    { "action": "shell", "resource": "gofmt *", "effect": "allow" },
+    { "action": "shell", "resource": "air *", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/go/*", "effect": "allow" },
+
+    // Interview sandbox: full file access from any session
+    { "action": "external_directory", "resource": "~/Projects/interview/*", "effect": "allow" },
+    { "action": "read", "resource": "~/Projects/interview/*", "effect": "allow" },
+    { "action": "edit", "resource": "~/Projects/interview/*", "effect": "allow" },
 
     // Block git push unless run manually
     { "action": "shell", "resource": "git push *", "effect": "deny" },
