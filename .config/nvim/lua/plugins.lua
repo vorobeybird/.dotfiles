@@ -25,6 +25,11 @@ return {
 	{
 		"nvim-telescope/telescope.nvim",
 		version = "*",
+		opts = {
+			pickers = {
+				find_files = { hidden = true },
+			},
+		},
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
